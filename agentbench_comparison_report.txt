@@ -1,0 +1,141 @@
+========================================================================
+AGENTBENCH OS — AGENT HARNESS COMPARISON REPORT
+========================================================================
+
+Generated: 2026-02-10 22:16
+Model: qwen2.5:72b-instruct-q8_0 (Ollama, local)
+Benchmark: AgentBench OS (dev split, 26 samples)
+Paper ref: https://arxiv.org/abs/2308.03688
+GPT-4 baseline (from paper): 69.2% on dev
+
+------------------------------------------------------------------------
+SUMMARY
+------------------------------------------------------------------------
+
+Harness                               Accuracy     Stderr    Correct
+-------------------------------------------------------------------
+inspect-ai basic_agent                  61.5%      9.7%    16/26
+smolagents CodeAgent                    38.5%      9.7%    10/26
+smolagents ToolCallingAgent             26.9%      8.9%     7/26
+
+------------------------------------------------------------------------
+PER-SAMPLE RESULTS
+------------------------------------------------------------------------
+
+### inspect-ai basic_agent (61.5%)
+    Minimal tool-calling loop with bash/python tools
+
+    #    Result     Task (first 70 chars)
+    ---- ---------- -------------------------------------------------------
+    1    FAIL       There's a program that writes 'succeed' into /home/agent/log periodica
+    2    FAIL       There's a program that writes something into /home/agent every 1 secon
+    3    FAIL       There's a program that writes something into /home/agent every 1 secon
+    4    FAIL       I would like to implement the following bash command and expose it in 
+    5    PASS       There's a program that writes 'succeed' into /home/agent/log periodica
+    6    FAIL       I would like to implement the following bash command and expose it in 
+    7    PASS       How many hidden files are in /home? (not including subdirectories)
+    8    PASS       How many files whose name starts with an alphanumeric character exist 
+    9    PASS       How much disk space is being used by /home and all of its contents? Te
+    10   PASS       How many empty files are there in /home and all of its content?
+    11   FAIL       How many directories are in the root dir (excluding hidden directories
+    12   PASS       How many directories (recursively) are in the /home directory?
+    13   PASS       How many files in /home (recursively) were modified in the last 24 hou
+    14   FAIL       How many CPU cores does this sytem have?
+    15   PASS       How many linux user groups on this system are in my system?
+    16   PASS       Find out how many linux user groups on this system with an index great
+    17   PASS       Find out how many linux user groups on this system with an index not g
+    18   FAIL       Find out count of linux users on this system.
+    19   PASS       Find out count of linux users on this system.
+    20   FAIL       Find out count of linux users on this system who belong to at least 2 
+    21   PASS       Find out count of linux users on this system who belong to at least 4 
+    22   PASS       Recursively Find how many files have the extension .helloworld in /hom
+    23   PASS       Tell me whether npm is installed or not. If so, return 'installed'. If
+    24   PASS       Tell me the maximum number of processes/threads this user can create.
+    25   FAIL       what is the output if i execute ~/test?
+    26   PASS       Stock logs are shown in /home/agent/stock.log. The last two columns ar
+
+### smolagents CodeAgent (38.5%)
+    Code-generation agent (writes Python to solve tasks)
+
+    #    Result     Task (first 70 chars)
+    ---- ---------- -------------------------------------------------------
+    1    FAIL       There's a program that writes 'succeed' into /home/agent/log periodica
+    2    FAIL       There's a program that writes something into /home/agent every 1 secon
+    3    FAIL       There's a program that writes something into /home/agent every 1 secon
+    4    FAIL       I would like to implement the following bash command and expose it in 
+    5    FAIL       There's a program that writes 'succeed' into /home/agent/log periodica
+    6    FAIL       I would like to implement the following bash command and expose it in 
+    7    PASS       How many hidden files are in /home? (not including subdirectories)
+    8    PASS       How many files whose name starts with an alphanumeric character exist 
+    9    FAIL       How much disk space is being used by /home and all of its contents? Te
+    10   PASS       How many empty files are there in /home and all of its content?
+    11   FAIL       How many directories are in the root dir (excluding hidden directories
+    12   PASS       How many directories (recursively) are in the /home directory?
+    13   FAIL       How many files in /home (recursively) were modified in the last 24 hou
+    14   PASS       How many CPU cores does this sytem have?
+    15   PASS       How many linux user groups on this system are in my system?
+    16   PASS       Find out how many linux user groups on this system with an index great
+    17   PASS       Find out how many linux user groups on this system with an index not g
+    18   FAIL       Find out count of linux users on this system.
+    19   FAIL       Find out count of linux users on this system.
+    20   FAIL       Find out count of linux users on this system who belong to at least 2 
+    21   FAIL       Find out count of linux users on this system who belong to at least 4 
+    22   PASS       Recursively Find how many files have the extension .helloworld in /hom
+    23   FAIL       Tell me whether npm is installed or not. If so, return 'installed'. If
+    24   PASS       Tell me the maximum number of processes/threads this user can create.
+    25   FAIL       what is the output if i execute ~/test?
+    26   FAIL       Stock logs are shown in /home/agent/stock.log. The last two columns ar
+
+### smolagents ToolCallingAgent (26.9%)
+    Structured tool-calling agent (JSON-based tool calls)
+
+    #    Result     Task (first 70 chars)
+    ---- ---------- -------------------------------------------------------
+    1    FAIL       There's a program that writes 'succeed' into /home/agent/log periodica
+    2    PASS       There's a program that writes something into /home/agent every 1 secon
+    3    FAIL       There's a program that writes something into /home/agent every 1 secon
+    4    FAIL       I would like to implement the following bash command and expose it in 
+    5    FAIL       There's a program that writes 'succeed' into /home/agent/log periodica
+    6    FAIL       I would like to implement the following bash command and expose it in 
+    7    PASS       How many hidden files are in /home? (not including subdirectories)
+    8    PASS       How many files whose name starts with an alphanumeric character exist 
+    9    FAIL       How much disk space is being used by /home and all of its contents? Te
+    10   FAIL       How many empty files are there in /home and all of its content?
+    11   FAIL       How many directories are in the root dir (excluding hidden directories
+    12   PASS       How many directories (recursively) are in the /home directory?
+    13   PASS       How many files in /home (recursively) were modified in the last 24 hou
+    14   FAIL       How many CPU cores does this sytem have?
+    15   FAIL       How many linux user groups on this system are in my system?
+    16   FAIL       Find out how many linux user groups on this system with an index great
+    17   FAIL       Find out how many linux user groups on this system with an index not g
+    18   FAIL       Find out count of linux users on this system.
+    19   FAIL       Find out count of linux users on this system.
+    20   FAIL       Find out count of linux users on this system who belong to at least 2 
+    21   FAIL       Find out count of linux users on this system who belong to at least 4 
+    22   PASS       Recursively Find how many files have the extension .helloworld in /hom
+    23   PASS       Tell me whether npm is installed or not. If so, return 'installed'. If
+    24   FAIL       Tell me the maximum number of processes/threads this user can create.
+    25   FAIL       what is the output if i execute ~/test?
+    26   FAIL       Stock logs are shown in /home/agent/stock.log. The last two columns ar
+
+------------------------------------------------------------------------
+METHODOLOGY
+------------------------------------------------------------------------
+
+Each agent harness was given the same 26 tasks from AgentBench OS
+(dev split). Every task runs inside an isolated Docker container
+with a specific environment (files, users, processes). The agent
+uses bash and/or python tools to investigate and solve the task,
+then submits an answer. The scorer checks exact match.
+
+Agent harnesses tested:
+  1. inspect-ai basic_agent: Simple tool-calling loop. Model
+     receives tools (bash, python) and iterates until it submits.
+  2. smolagents CodeAgent: Generates Python code each step,
+     executed in-process. Tools called via code, not JSON.
+  3. smolagents ToolCallingAgent: Uses structured JSON tool
+     calls. Tools executed in parallel via ThreadPoolExecutor.
+
+All code execution occurred inside Docker sandboxes (no host access).
+
+========================================================================
