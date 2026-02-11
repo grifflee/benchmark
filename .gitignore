@@ -1,0 +1,16 @@
+# Python virtual environments
+.venv/
+.venv-py39-old/
+
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+
+# inspect-ai logs (large, regeneratable)
+logs/
+
+# smolagent results (keep if you want, remove this line)
+# smolagent_results.json
+
+# OS files
+.DS_Store
